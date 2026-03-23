@@ -1,54 +1,202 @@
-# Coder Crew
+# 💻 AI Coding Agent (CrewAI)
+**Multi-Agent System for Automated Code Generation, Execution, and Validation**
 
-Welcome to the Coder Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+---
 
-## Installation
+## 📌 Overview
 
-Ensure you have Python >=3.10 <3.13 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+This project implements an **AI-powered coding agent** that can:
 
-First, if you haven't already, install uv:
+- Understand a programming assignment  
+- Plan the solution  
+- Generate Python code  
+- Execute the code safely  
+- Validate the output  
+
+Unlike basic code generation tools, this system includes **execution + feedback**, making it closer to a real developer workflow.
+
+---
+
+## 🧠 Architecture
+
+```mermaid
+flowchart TD
+    A[User Input: Assignment] --> B[Coder Agent]
+
+    B --> C[Code Planning]
+    C --> D[Code Generation]
+
+    D --> E[Safe Execution Environment]
+    E --> F[Execution Output]
+
+    F --> G[Final Output File]
+
+    subgraph Execution Layer
+        E
+    end
+````
+
+---
+
+## ⚙️ How It Works
+
+### 🧑‍💻 Coder Agent
+
+The system uses a single specialized agent that performs:
+
+1. **Planning**
+
+   * Breaks down the problem
+2. **Code Generation**
+
+   * Writes clean Python code
+3. **Execution**
+
+   * Runs the code in a controlled environment
+4. **Validation**
+
+   * Ensures output correctness
+
+📄 Defined in: 
+
+---
+
+## 🔄 Task Pipeline
+
+The workflow is sequential:
+
+1. Receive assignment
+2. Generate solution
+3. Execute code
+4. Save output
+
+📄 Task definition: 
+
+---
+
+## 🔐 Safe Code Execution
+
+* Uses **sandboxed execution mode**
+* Runs inside a controlled environment (Docker-based safety)
+* Prevents unsafe operations
+
+📄 Implementation: 
+
+---
+
+## 🛠️ Tech Stack
+
+* Python
+* CrewAI
+* OpenAI GPT-4o-mini
+* Docker (safe execution environment)
+* Pydantic
+* YAML configuration
+
+---
+
+## 📂 Project Structure
+
+```bash
+coder-agent/
+│
+├── src/coder/
+│   ├── crew.py              # Agent orchestration
+│   ├── main.py              # Entry point
+│   └── config/
+│       ├── agents.yaml      # Agent definition
+│       └── tasks.yaml       # Task pipeline
+│
+├── output/
+│   └── code_and_output.txt  # Generated code + output
+│
+├── README.md
+```
+
+---
+
+## ▶️ Setup & Run
+
+### 1. Install dependencies
 
 ```bash
 pip install uv
-```
-
-Next, navigate to your project directory and install the dependencies:
-
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
 crewai install
 ```
-### Customizing
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+---
 
-- Modify `src/coder/config/agents.yaml` to define your agents
-- Modify `src/coder/config/tasks.yaml` to define your tasks
-- Modify `src/coder/crew.py` to add your own logic, tools and specific args
-- Modify `src/coder/main.py` to add custom inputs for your agents and tasks
+### 2. Ensure Docker is installed
 
-## Running the Project
-
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+This is required for safe execution:
 
 ```bash
-$ crewai run
+https://docs.docker.com/desktop/
 ```
 
-This command initializes the coder Crew, assembling the agents and assigning them tasks as defined in your configuration.
+---
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+### 3. Run the system
 
-## Understanding Your Crew
+```bash
+crewai run
+```
 
-The coder Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+---
 
-## Support
+## 📊 Example Use Case
 
-For support, questions, or feedback regarding the Coder Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+**Input**
 
-Let's create wonders together with the power and simplicity of crewAI.
+```text
+Write a python program to compute the first 10,000 terms of a mathematical series
+```
+
+**Output**
+
+* Generated Python code
+* Execution results
+* Saved to `output/code_and_output.txt`
+
+---
+
+## 🧩 Key Features
+
+* End-to-end coding pipeline (plan → code → execute → validate)
+* Safe execution environment using Docker
+* Automatic output generation
+* Modular agent-based design
+* Clean separation of logic and configuration
+
+---
+
+## 🔮 Future Improvements
+
+* Multi-language support (C++, Java, etc.)
+* Error debugging agent
+* Unit test generation
+* Code optimization agent
+* Web UI for interaction
+
+---
+
+## ⚠️ Note
+
+This project is based on a CrewAI template and has been extended with:
+
+* Code execution capability
+* Validation pipeline
+* Production-style agent workflow
+
+---
+
+## ⭐ Summary
+
+This project demonstrates:
+
+* AI-driven code generation systems
+* Safe execution pipelines
+* Agent-based automation
+* Structured problem-solving workflows
+
+
